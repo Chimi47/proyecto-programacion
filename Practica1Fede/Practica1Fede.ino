@@ -56,10 +56,21 @@ void setup() {
   //Inicializar radio LoRa después de SPI
   int estado = radio.begin(868.0);
   if (estado == RADIOLIB_ERR_NONE) {
+    int estadoSF = radio.setSpreadingFactor(12);
     radio.setTCXO(1.6);            
     radio.setDio2AsRfSwitch(true);
+  
+
+  if (estadoSF == RADIOLIB_ERR_NONE){
+    Serial.println("Spreading Factor configurando correctamente");
+  } else {
+    Serial.println("Error al configurar Spreading Factor");
+  } 
+  
+  }else {
+  Serial.println("error al iniciar LoRa");
   }
-}
+ }
 
 void loop() {
   String mensaje;
